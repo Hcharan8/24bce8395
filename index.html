@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account</title>
+
+  <!-- Loads styles.css from the same folder -->
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page">
+    <!-- Decorative background shapes -->
+    <div class="decorations" aria-hidden="true">
+      <span class="shape shape-blue"></span>
+      <span class="shape shape-orange"></span>
+      <span class="shape shape-white"></span>
+      <span class="shape shape-small"></span>
+    </div>
+
+    
+
+    <main>
+      <h1 class="page-title">Basic HTML</h1>
+
+      <section class="account-card" aria-labelledby="form-title">
+        <div class="card-heading">
+          <h2 id="form-title">Create Account</h2>
+        </div>
+
+        <form id="account-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="first-name">First name <span>*</span></label>
+              <input
+                id="first-name"
+                name="firstName"
+                type="text"
+                placeholder="enter your first name"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="last-name">Last name</label>
+              <input
+                id="last-name"
+                name="lastName"
+                type="text"
+                placeholder="enter your last name"
+              >
+            </div>
+
+            <div class="field wide">
+              <label for="email">Email <span>*</span></label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="enter your email"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="password">Password <span>*</span></label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="enter your password"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="confirm-password">Confirm Password <span>*</span></label>
+              <input
+                id="confirm-password"
+                name="confirmPassword"
+                type="password"
+                placeholder="enter your password again"
+                required
+              >
+            </div>
+
+            <fieldset class="field choice-field">
+              <legend>Gender:</legend>
+              <div class="choices">
+                <label class="choice">
+                  <input type="radio" name="gender" value="male">
+                  Male
+                </label>
+
+                <label class="choice">
+                  <input type="radio" name="gender" value="female">
+                  Female
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field choice-field">
+              <legend>Hobbies</legend>
+              <div class="choices">
+                <label class="choice">
+                  <input type="checkbox" name="hobbies" value="music">
+                  Music
+                </label>
+
+                <label class="choice">
+                  <input type="checkbox" name="hobbies" value="sports">
+                  Sports
+                </label>
+
+                <label class="choice">
+                  <input type="checkbox" name="hobbies" value="travel">
+                  Travel
+                </label>
+
+                <label class="choice">
+                  <input type="checkbox" name="hobbies" value="movies">
+                  Movies
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="income-source">Source of Income</label>
+              <select id="income-source" name="incomeSource">
+                <option>Employed</option>
+                <option>Self-employed</option>
+                <option>Student</option>
+                <option>Unemployed</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="income">Income</label>
+              <div class="income-row">
+                <input
+                  id="income"
+                  name="income"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="20"
+                >
+                <output id="income-output" for="income">20K</output>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="profile-picture">Upload Profile Picture</label>
+              <input
+                class="file-input"
+                id="profile-picture"
+                name="profilePicture"
+                type="file"
+                accept="image/*"
+              >
+            </div>
+
+            <div class="field">
+              <label for="age">Age</label>
+              <input
+                id="age"
+                name="age"
+                type="number"
+                min="1"
+                max="120"
+                value="18"
+              >
+            </div>
+
+            <div class="field wide">
+              <label for="bio">Bio</label>
+              <textarea id="bio" name="bio" rows="4"></textarea>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <button class="create-button" type="submit">Create</button>
+          </div>
+
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const incomeSlider = document.getElementById("income");
+    const incomeOutput = document.getElementById("income-output");
+
+    incomeSlider.addEventListener("input", function () {
+      incomeOutput.textContent = `${incomeSlider.value}K`;
+    });
+
+    const accountForm = document.getElementById("account-form");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirm-password");
+    const formMessage = document.getElementById("form-message");
+
+    accountForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (password.value !== confirmPassword.value) {
+        formMessage.textContent = "Passwords do not match.";
+        formMessage.className = "form-message error";
+        return;
+      }
+
+      formMessage.textContent = "Account created successfully!";
+      formMessage.className = "form-message success";
+    });
+  </script>
+</body>
+</html>
