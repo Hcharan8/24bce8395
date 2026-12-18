@@ -1,0 +1,146 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    background-color: #edf0f2;
+    font-family: 'Mulish', sans-serif;
+}
+
+.container {
+    display: flex;
+    gap: 12px;
+
+    width: 94vw;
+    max-width: 1200px;
+    height: 78vh;
+    min-height: 340px;
+    max-height: 700px;
+}
+
+.panel {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+
+    flex: 0.5;
+
+    border: 0;
+    border-radius: 48px;
+    background-color: #536572;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    cursor: pointer;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+
+    /* Smoothly animate the panel expansion */
+    transition: flex 700ms ease-in;
+}
+
+/* Images for the five panels */
+.panel-1 {
+    background-image: url(
+        "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=85"
+    );
+}
+
+.panel-2 {
+    background-image: url(
+        "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=85"
+    );
+}
+
+.panel-3 {
+    background-image: url(
+        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85"
+    );
+}
+
+.panel-4 {
+    background-image: url(
+        "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1600&q=85"
+    );
+}
+
+.panel-5 {
+    background-image: url(
+        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85"
+    );
+}
+
+/* Darken the bottom of each image so the heading is readable */
+.panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.55),
+        transparent 60%
+    );
+    pointer-events: none;
+}
+
+/* Expand the selected panel */
+.panel.active {
+    flex: 5;
+}
+
+/* Heading on each panel */
+.panel h3 {
+    position: absolute;
+    z-index: 1;
+    bottom: 22px;
+    left: 22px;
+
+    margin: 0;
+    color: white;
+    font-size: clamp(16px, 2vw, 24px);
+    font-weight: 700;
+    white-space: nowrap;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+
+    /* Hide headings on collapsed panels */
+    opacity: 0;
+}
+
+/* Show the heading on the expanded panel */
+.panel.active h3 {
+    opacity: 1;
+    transition: opacity 0.3s ease 0.4s;
+}
+
+/* Adjust the layout for small screens */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 96vw;
+        height: 75vh;
+        min-height: 300px;
+        gap: 6px;
+    }
+
+    .panel {
+        border-radius: 24px;
+    }
+
+    .panel h3 {
+        left: 12px;
+        bottom: 16px;
+        font-size: 14px;
+    }
+}
