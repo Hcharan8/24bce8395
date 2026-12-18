@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form</title>
+
+  <!-- Google Font: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Font Awesome icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+  >
+
+  <!-- Your stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="login-frame" aria-labelledby="login-title">
+      <div class="login-card">
+        <h1 id="login-title">Login</h1>
+
+        <form class="login-form">
+          <div class="field">
+            <label for="username">Username</label>
+            <div class="input-line">
+              <i class="fa fa-user" aria-hidden="true"></i>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                placeholder="Type your username"
+                autocomplete="username"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-line">
+              <i class="fa fa-lock" aria-hidden="true"></i>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Type your password"
+                autocomplete="current-password"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="forgot-row">
+            <a href="#">Forgot password?</a>
+          </div>
+
+          <button class="login-button" type="submit">LOGIN</button>
+
+          <p id="login-message" class="login-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="social-section">
+          <p>Or Sign Up Using</p>
+
+          <div class="social-links">
+            <a class="social-link facebook" href="#" aria-label="Sign up with Facebook">
+              <i class="fa fa-facebook" aria-hidden="true"></i>
+            </a>
+
+            <a class="social-link twitter" href="#" aria-label="Sign up with Twitter">
+              <i class="fa fa-twitter" aria-hidden="true"></i>
+            </a>
+
+            <a class="social-link google" href="#" aria-label="Sign up with Google">
+              <i class="fa fa-google" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="signup-section">
+          <p>Or Sign Up Using</p>
+          <a href="#">SIGN UP</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const loginForm = document.querySelector(".login-form");
+    const loginMessage = document.getElementById("login-message");
+
+    loginForm.addEventListener("submit", function (event) {
+      event.preventDefault(); // Stop the page from reloading
+      loginMessage.textContent = "Login successful!";
+    });
+  </script>
+</body>
+</html>
